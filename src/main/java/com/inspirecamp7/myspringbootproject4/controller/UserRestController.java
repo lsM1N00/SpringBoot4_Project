@@ -52,11 +52,16 @@ public class UserRestController {
         //             .orElseThrow() -> new BusinessException("User Not Found, HttpStatus.NOT_FOUND);
     }
 
-    @GetMapping("/{email}")
+    @GetMapping("/{email}/") // @GetMapping("/{email}") 이거는 모호함 발생 따라서 "/{email}/" 또는 "/email/{email}"로 구분해줘야한다.
     public UserEntity getUserByEmail(@PathVariable String email){
-        Optional<UserEntity> user = userRepository.findByEmail(email)
+        return userRepository.findByEmail(email)
                 .orElseThrow(() -> new BusinessException("User Not Found", HttpStatus.NOT_FOUND));
-        return user;
+    }
+    
+    @PatchMapping("/{email}/")
+    public UserEntity updateUser(@PathVariable String email, @RequestBody UserEntity user){
+        UserEntity userByEmail = userRepository.findByEmail(email)
+                .orElseThrow(() -> new BusinessException("User Not Found", HttpStatus.NOT_FOUND));
     }
 
 }
