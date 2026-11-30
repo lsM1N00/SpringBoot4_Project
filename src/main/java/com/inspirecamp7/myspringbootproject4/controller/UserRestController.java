@@ -3,9 +3,11 @@ package com.inspirecamp7.myspringbootproject4.controller;
 import com.inspirecamp7.myspringbootproject4.entity.UserEntity;
 import com.inspirecamp7.myspringbootproject4.exception.BusinessException;
 import com.inspirecamp7.myspringbootproject4.repository.UserRepository;
+import jdk.javadoc.doclet.Reporter;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -59,9 +61,24 @@ public class UserRestController {
     }
     
     @PatchMapping("/{email}/")
-    public UserEntity updateUser(@PathVariable String email, @RequestBody UserEntity user){
+    public UserEntity updateUser(@PathVariable String email, @RequestBody UserEntity userDetail){
         UserEntity userByEmail = userRepository.findByEmail(email)
                 .orElseThrow(() -> new BusinessException("User Not Found", HttpStatus.NOT_FOUND));
+        //setter method 호출
+        userByEmail.setName(userDetail.getName());
+        return userRepository.save(userByEmail);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<?> deleteUser(@PathVariable Long id) {
+        UserEntity user = userRepository.findById(id)
+                .orElseThrow(() -> new BusinessException("User Not Found", HttpStatus.NOT_FOUND));
+        userRepository.delete(user);
+        //userRepository.deleteById(id);로 해도 된다.
+
+        //return ResponseEntity.ok(user);
+        return ResponseEntity.ok("Id = " + id + "User가 삭제 되었습니다.");
+        //return ResponseEntity.ok().build();
     }
 
 }
