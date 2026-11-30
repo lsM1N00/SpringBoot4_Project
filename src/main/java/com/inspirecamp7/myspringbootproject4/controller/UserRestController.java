@@ -7,6 +7,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/users")
@@ -19,7 +20,7 @@ public class UserRestController {
 //        System.out.println("UserRepository 구현클래스명 = " + userRepository.getClass().getName());
 //        this.userRepository = userRepository;
 //    }
-
+    // User 등록
     @PostMapping
     public UserEntity create(@RequestBody UserEntity user){
 //        UserEntity savedUser = userRepository.save(user);
@@ -27,11 +28,18 @@ public class UserRestController {
         return userRepository.save(user);
     }
 
+    // User 목록조회
     @GetMapping
     public List<UserEntity> getUsers(){
 //        List<UserEntity> userEntityList = userRepository.findAll();
 //        return userEntityList;
         return userRepository.findAll();
+    }
+
+    //Id(PK)로 User 조회
+    @GetMapping("/{id}")
+    public UserEntity getUserById(@PathVariable Long id) {
+        Optional<UserEntity> optionalUser = userRepository.findById((id));
     }
 
 }
