@@ -9,7 +9,7 @@ import org.hibernate.annotations.DynamicUpdate;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "Users")
+@Table(name = "users")
 @Getter @Setter
 @DynamicUpdate
 public class UserEntity {
@@ -17,13 +17,14 @@ public class UserEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false)
+    @Column(nullable= false)
     private String name;
 
-    @Column(unique = true, nullable = false)
+    @Column(unique = true, nullable= false)
     private String email;
 
     @Column(nullable = false, updatable = false)
     @CreationTimestamp
     private LocalDateTime createdAt;
+
 }
