@@ -1,9 +1,11 @@
 package com.inspirecamp7.myspringbootproject4.controller;
 
 import com.inspirecamp7.myspringbootproject4.entity.UserEntity;
+import com.inspirecamp7.myspringbootproject4.exception.BusinessException;
 import com.inspirecamp7.myspringbootproject4.repository.UserRepository;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -40,6 +42,21 @@ public class UserRestController {
     @GetMapping("/{id}")
     public UserEntity getUserById(@PathVariable Long id) {
         Optional<UserEntity> optionalUser = userRepository.findById((id));
+        //orElseThrow(Supplier) T get() ; () -> X
+        // x extends Throwable
+        UserEntity user = optionalUser.orElseThrow(
+                () -> new BusinessException("User Not Found", HttpStatus.NOT_FOUND));
+        return user;
+
+        //return userRepository.findById(id)
+        //             .orElseThrow() -> new BusinessException("User Not Found, HttpStatus.NOT_FOUND);
+    }
+
+    @GetMapping("/{email}")
+    public UserEntity getUserByEmail(@PathVariable String email){
+        Optional<UserEntity> user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new BusinessException("User Not Found", HttpStatus.NOT_FOUND));
+        return user;
     }
 
 }
