@@ -60,6 +60,9 @@ public class StudentService {
         //Stream map(Function) Function의 R apply(T t) T -> R
         Stream<StudentDTO.Response> dtoResponseStream =
                 studentStream.map(entity -> StudentDTO.Response.fromEntity(entity));
+        List<StudentDTO.Response> dtoResponseList = dtoResponseStream.toList();
+
+        return dtoResponseList;
 
     }
 }
