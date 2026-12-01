@@ -11,6 +11,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.stream.Stream;
 
 @Service
 @Transactional(readOnly = true)
@@ -53,6 +54,9 @@ public class StudentService {
 
     //Student 목록 조회
     public List<StudentDTO.Response> getAllStudent() {
+        //List<Student> => Stream<Student> => Stream<StudentDTO.Response> => List<StudentDTO.Response>
+        List<Student> studentList = studentRepository.findAll();
+        Stream<Student> studentStream = studentList.stream();
 
     }
 }
