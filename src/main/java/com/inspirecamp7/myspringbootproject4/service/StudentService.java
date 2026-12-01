@@ -65,16 +65,42 @@ public class StudentService {
         return dtoResponseList;
 
     }
-
-    public List<StudentDTO.Response> getAllStudent() {
+    //Student 목록 조회
+    public List<StudentDTO.Response> getAllStudents() {
                 //1단계: List<Student>
         return studentRepository.findAll()
                 //2단계: Stream<Student>
                 .stream()
                 //3단계: Stream<StudentDTO.Response>
-                .map(studentEntity -> StudentDTO.Response.fromEntity(studentEntity))
+                //.map(studentEntity -> StudentDTO.Response.fromEntity(studentEntity))
+                .map(StudentDTO.Response::fromEntity)
                 //4단계: List<StudentDTO.Response>
                 .toList();
-                .
+    }
+
+    //Student 수정
+    @Transactional
+    public StudentDTO.Response updateStudent(Long id, StudentDTO.Request request) {
+        // Find the student
+        Student student = studentRepository.findById(id)
+                .orElseThrow(() -> new BusinessException(ErrorCode.RESOURCE_NOT_FOUND,
+                        "Student", "id", id));
+
+        // 저장된 학번(student.getStudentNumber())과 요청한 학번(request.getStudentNumber())이 일치하지 않으면
+        if (!student.getStudentNumber().equals(request.getStudentNumber()) &&
+                //요청한 학번이 중복되는지 체크하기 위해서 해당학번으로 Student 조회
+                studentRepository.existsByStudentNumber(request.getStudentNumber())) {
+            throw new BusinessException(ErrorCode.STUDENT_NUMBER_DUPLICATE,
+                    request.getStudentNumber());
+        }
+
+        // Update student basic info
+        student.setName(request.getName());
+        student.setStudentNumber(request.getStudentNumber());
+
+        // Save and return updated student
+//        Student updatedStudent = studentRepository.save(student);
+//        return StudentDTO.Response.fromEntity(updatedStudent);
+        return StudentDTO.Response.fromEntity(student);
     }
 }
