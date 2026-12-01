@@ -1,0 +1,13 @@
+package com.inspirecamp7.myspringbootproject4.repository;
+
+import com.inspirecamp7.myspringbootproject4.entity.Student;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import java.util.Optional;
+
+//StudentRepository 인터페이스라서 @Repository는 필요없다.
+public interface StudentRepository extends JpaRepository<Student, Long> {
+    Optional<Student> findByStudentNumber(String studentNumber);
+    boolean existsByStudentNumber(String studentNumber);
+}
