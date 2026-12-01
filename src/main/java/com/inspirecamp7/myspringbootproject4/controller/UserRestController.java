@@ -65,6 +65,7 @@ public class UserRestController {
         UserEntity userByEmail = userRepository.findByEmail(email)
                 .orElseThrow(() -> new BusinessException("User Not Found", HttpStatus.NOT_FOUND));
         //setter method 호출
+        //Controller단은 @Transational이 의미가 없다.
         userByEmail.setName(userDetail.getName());
         return userRepository.save(userByEmail);
     }

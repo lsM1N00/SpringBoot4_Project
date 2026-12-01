@@ -43,4 +43,19 @@ public class StudentController {
         return ResponseEntity.ok(students);
     }
 
+    @PutMapping("/{id}")
+    public ResponseEntity<StudentDTO.Response> updateStudent(
+            @PathVariable Long id,
+            @Valid @RequestBody StudentDTO.Request request) {
+        StudentDTO.Response updatedStudent = studentService.updateStudent(id, request);
+        return ResponseEntity.ok(updatedStudent);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteStudent(@PathVariable Long id) {
+        studentService.deleteStudent(id);
+        return ResponseEntity.noContent().build();
+    }
+
+
 }
