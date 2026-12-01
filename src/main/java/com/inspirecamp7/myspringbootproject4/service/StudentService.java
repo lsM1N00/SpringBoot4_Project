@@ -27,5 +27,8 @@ public class StudentService {
                 .name(request.getName())
                 .studentNumber(request.getStudentNumber())
                 .build();
+        Student savedStudent = studentRepository.save(student);
+        //Entity => Response DTO 변환
+        return StudentDTO.Response.fromEntity((savedStudent));
     }
 }

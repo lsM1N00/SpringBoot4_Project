@@ -35,6 +35,8 @@ public class StudentDTO {
         private String name;
         private String studentNumber;
 
+
+        // 등록된 Entity => Response DTO 변환
         public static Response fromEntity(Student student) {
             return Response.builder()//StudentDIO.ResponseBuilder가 생긴다. @Builder때문에
                     .id(student.getId())
