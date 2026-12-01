@@ -16,11 +16,11 @@ public class StudentDTO {
     @AllArgsConstructor//필수
     @Builder
     public static class Request {
-        @NotEmpty(message = "Student name is required")
+        @NotBlank(message = "Student name is required")
         @Size(max = 100, message = "Student name cannot exceed 100 characters")
         private String name;
 
-        @NotBlank(message = "Student number is required")
+        @NotBlank(message = "Student number is required") //@NotBlank는 공백을 제거하고 입략을 확인, @NotEmpty는 공백도 입력으로 본다.
         @Size(max = 20, message = "Student number cannot exceed 20 characters")
         private String studentNumber;
     }
