@@ -62,7 +62,7 @@ public class UserController {
 
     //사용자 수정 Form을 로딩하기
     @GetMapping("/users/edit/{id}")
-    public String showUpdateForm(@PathVariable Long id) {
+    public String showUpdateForm(@PathVariable Long id, Medel model) {
         return "";
     }
 }
