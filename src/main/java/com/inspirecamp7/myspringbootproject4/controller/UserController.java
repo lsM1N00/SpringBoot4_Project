@@ -2,10 +2,15 @@ package com.inspirecamp7.myspringbootproject4.controller;
 
 import com.inspirecamp7.myspringbootproject4.entity.UserEntity;
 import com.inspirecamp7.myspringbootproject4.repository.UserRepository;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.servlet.ModelAndView;
 
 import java.time.LocalDateTime;
@@ -25,10 +30,26 @@ public class UserController {
     }
 
     //사용자 등록 Form을 로딩해주는 것
-    @GetMapping("/users/singup")
-    public String showSignUpForm(UserEntity user){
-        //object으로 되어있어서 오류가 난다.
+    @GetMapping("/users/signup")
+    public String showSignUpForm(@ModelAttribute("userForm") UserEntity user){
+        //th:object="${userFrom}"이게 object으로 되어있어서 @ModelAttribute("userForm") 선언후 사용하거나
+        //th:object="${userEntity}"로 사용하면 된다.
         return "add-user";
+    }
+
+    @PostMapping("/users/adduser")
+    public String signUpUser(
+            @Valid @ModelAttribute("userForm") UserEntity user,
+            BindingResult bindingResult) {
+        //입력항목 검증오류가 있다면 add-user.html 페이지로 포워딩 해라
+        if(bindingResult.hasErrors()){
+            return "add-user";
+        }
+        //user 등록
+        userRepository.save(user);
+
+        return "redirect:/users/index";
+
     }
 
 
