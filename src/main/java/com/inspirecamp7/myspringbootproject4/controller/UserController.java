@@ -16,12 +16,21 @@ public class UserController {
     @Autowired
     private UserRepository userRepository;
 
+    //사용자 목록을 뿌려주는 것
     @GetMapping("/users/index")
     public ModelAndView userList() {
         List<UserEntity> userEntityList = userRepository.findAll();
         //ModelAndView(String viewName, String modelName, Object modelObject)
         return new ModelAndView("index", "users",userEntityList);
     }
+
+    //사용자 등록 Form을 로딩해주는 것
+    @GetMapping("/users/singup")
+    public String showSignUpForm(UserEntity user){
+        //object으로 되어있어서 오류가 난다.
+        return "add-user";
+    }
+
 
     @GetMapping("/thymeleaf")
     public String leaf(Model model) {
