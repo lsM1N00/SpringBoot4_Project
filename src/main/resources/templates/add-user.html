@@ -3,13 +3,16 @@
 <meta charset="UTF-8">
 <body>
 <h2>User Form</h2>
-<form action="#" th:action="@{/users/adduser}" th:object="${userFrom}" method="post">
+<form action="#" th:action="@{/users/adduser}" th:object="${userForm}" method="post">
     <label for="name">Name</label>
     <!--th:field => id="name", name="name" value="" -->
+    <!-- UserEntity.java의 private String name -->
     <input type="text" th:field="*{name}" id="name">
     <span th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span>
     <br/>
     <label for="email">Email</label>
+    <!--th:field => id="email", name="email" value="" -->
+    <!-- UserEntity.java의 private String email -->
     <input type="text" th:field="*{email}" id="email">
     <span th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span>
     <br/>

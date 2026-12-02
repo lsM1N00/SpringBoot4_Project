@@ -52,7 +52,6 @@ public class UserController {
 
     }
 
-
     @GetMapping("/thymeleaf")
     public String leaf(Model model) {
         model.addAttribute("name", "스프링");
