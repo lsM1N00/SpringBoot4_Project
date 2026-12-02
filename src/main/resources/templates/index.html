@@ -10,6 +10,7 @@
         <th>DateTime</th>
         <th>Edit</th>
     </tr>
+    <!-- user ->userEntityList ${users} -> users UserController.java에  -->
     <tr th:each="user : ${users}">
         <td th:text="${user.name}"></td>
         <td th:text="${user.email}"></td>
@@ -18,7 +19,7 @@
     </tr>
 </table>
 <p>
-    <a href="/signup">Insert</a>
+    <a href="/users/signup">Insert</a>
 </p>
 </body>
 </html>
