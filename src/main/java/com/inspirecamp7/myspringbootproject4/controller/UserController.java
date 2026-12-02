@@ -52,17 +52,35 @@ public class UserController {
         return "redirect:/users/index";
 
     }
+    //사용자 수정 Form을 로딩하기 등록처리
+    @GetMapping("/users/edit/{id}")
+    public String showUpdateForm(@PathVariable Long id, Model model) {
+
+        UserEntity user = userRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Invalid user Id: " + id));
+        //DB정보 포함한 UserEntity를 update-user 페이지에 "userForm" 라는 이름으로 공유함
+        model.addAttribute("userForm", user);
+        return "update-user";
+    }
+
+    //수정 처리 하기
+    @PostMapping("/user/update/{id}")
+    public String updateUser(
+            @PathVariable Long id,
+            @Valid @ModelAttribute("userForm") UserEntity user,
+            BindingResult bindingResult){
+        if (bindingResult.hasErrors()) {
+            user.setId(id);
+            return "update-user";
+        }
+        userRepository.save(user);
+        return "redirect:/users/index";
+    }
 
     @GetMapping("/thymeleaf")
     public String leaf(Model model) {
         model.addAttribute("name", "스프링");
         model.addAttribute("today", LocalDateTime.now());
         return "leaf";
-    }
-
-    //사용자 수정 Form을 로딩하기
-    @GetMapping("/users/edit/{id}")
-    public String showUpdateForm(@PathVariable Long id, Medel model) {
-        return "";
     }
 }
