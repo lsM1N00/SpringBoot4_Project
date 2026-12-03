@@ -1,43 +1,23 @@
-package com.inspirecamp7.myspringbootproject4.entity;
+package com.inspirecamp7.myspringbootproject4.repository;
 
-import jakarta.persistence.*;
-import lombok.*;
+import com.inspirecamp7.myspringbootproject4.entity.StudentDetail;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+import org.springframework.stereotype.Repository;
 
-import java.time.LocalDate;
+import java.util.Optional;
 
-//StudentDetail 클래스
-@Entity
-@Table(name = "student_details")
-@NoArgsConstructor
-@AllArgsConstructor
-@Builder
-@Getter
-@Setter
-//Owner(주인) - FK(외래키)를 가진 쪽이 주인임
-public class StudentDetail {
+//StudentDetailRepository 인터페이스
+@Repository
+public interface StudentDetailRepository extends JpaRepository<StudentDetail, Long> {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "student_detail_id")
-    private Long id;
+    Optional<StudentDetail> findByStudentId(Long studentId);
 
-    @Column
-    private String address;
+    @Query("SELECT sd FROM StudentDetail sd JOIN FETCH sd.student WHERE sd.id = :id")
+    Optional<StudentDetail> findByIdWithStudent(@Param("id") Long id);
 
-    @Column(nullable = false, unique = true)
-    private String phoneNumber;
+    boolean existsByPhoneNumber(String phoneNumber);
 
-    @Column(unique = true)
-    private String email;
-
-    @Column
-    private LocalDate dateOfBirth;
-
-    //1:1 지연로딩
-    @OneToOne(fetch = FetchType.LAZY)
-    //@JoinColumn은 FK(외래키)에 해당하는 어노테이션
-    //student.java의 name = "student_id"를 참조한다
-    //Entity 상에서는 Student_detail이 owner다.
-    @JoinColumn(name = "student_id", unique = true)
-    private Student student;
+    boolean existsByEmail(String email);
 }
