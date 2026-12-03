@@ -16,19 +16,18 @@ import org.springframework.security.web.SecurityFilterChain;
 import static org.springframework.security.config.Customizer.withDefaults;
 
 @Configuration
-//웹 시큐리티(인증) 활성화
+//웹시큐리티(인증) 활성화
 @EnableWebSecurity
-//Method 시큐리티(권한체크) 활성화
+//메서드시큐리티(권한체크) 활성화
 @EnableMethodSecurity
 public class SecurityConfig {
     @Bean
     public PasswordEncoder passwordEncoder() {
-        //BCryptPasswordEncoder() 비밀번호를 복화할 수 없는 단방향 해시 방식으로 볂환하는 클래스(BCrypt 해시 알고리즘 기반)
         return new BCryptPasswordEncoder();
     }
 
-    //UserDetailsService 인터페이스를 구현한 클래스가 InMemoryUserDetailsManager
-    //인증처리 될때 InMemoryUserDetailsManager의 UserDetails 리턴타입인 loadUserByUserName(username) 메서드가 호출된다.
+    //UserDetailsService 인터페이스를 구현한 클래스가 InMemoryUserDetailsManager 이고,
+    //인증처리 될 때 InMemoryUserDetailsManager의 UserDetails 리턴타입인 loadUserByUsername(username) 메서드가 호출됨
     @Bean
     public UserDetailsService userDetailsService(PasswordEncoder encoder) {
         //ADMIN Role
@@ -36,7 +35,7 @@ public class SecurityConfig {
                 .password(encoder.encode("pwd1"))
                 .roles("ADMIN")
                 .build();
-        //user Role
+        //User Role
         UserDetails user = User.withUsername("userboot")
                 .password(encoder.encode("pwd2"))
                 .roles("USER")
@@ -48,12 +47,14 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         return http.csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> {
-                    //"/api/users/welcome" 경로는 인증없이 접근 가능
+                    //"/api/users/welcome" 경로는 인증 필요 없음
                     auth.requestMatchers("/api/users/welcome").permitAll()
-                            //"/api/users/**" 경로는 인증을 해야만 접근 가능
+                            //"/api/users/**" 경로는 인증을 해야만 접근 가능함
                             .requestMatchers("/api/users/**").authenticated();
                 })
                 .formLogin(withDefaults())
                 .build();
     }
+
+
 }
