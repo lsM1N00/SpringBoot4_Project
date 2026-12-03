@@ -1,73 +1,43 @@
-package com.inspirecamp7.myspringbootproject4.runner;
-import com.inspirecamp7.myspringbootproject4.entity.Student;
-import com.inspirecamp7.myspringbootproject4.repository.StudentRepository;
-import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
-import org.springframework.boot.CommandLineRunner;
-import org.springframework.core.annotation.Order;
-import org.springframework.stereotype.Component;
-import org.springframework.transaction.annotation.Transactional;
+package com.inspirecamp7.myspringbootproject4.entity;
 
-import java.util.List;
+import jakarta.persistence.*;
+import lombok.*;
 
-@Component
-@Order(1)
-@RequiredArgsConstructor
-@Slf4j
-public class DataInitRunner implements CommandLineRunner {
+import java.time.LocalDate;
 
-    private final StudentRepository studentRepository;
+//StudentDetail 클래스
+@Entity
+@Table(name = "student_details")
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+@Getter
+@Setter
+//Owner(주인) - FK(외래키)를 가진 쪽이 주인임
+public class StudentDetail {
 
-    @Override
-    @Transactional
-    public void run(String... args) throws Exception {
-        log.info("Starting data initialization...");
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "student_detail_id")
+    private Long id;
 
-        // Create students
-        createStudents();
+    @Column
+    private String address;
 
-        log.info("Data initialization completed successfully");
-    }
+    @Column(nullable = false, unique = true)
+    private String phoneNumber;
 
-    private void createStudents() {
-        log.info("Creating students...");
+    @Column(unique = true)
+    private String email;
 
-        // Computer Science students
-        Student student1 = createStudent("Alice Johnson", "CS001");
-        Student student2 = createStudent("Bob Smith", "CS002");
+    @Column
+    private LocalDate dateOfBirth;
 
-        // Electrical Engineering students
-        Student student3 = createStudent("Charlie Brown", "EE001");
-        Student student4 = createStudent("Diana Wilson", "EE002");
-
-        // Mechanical Engineering students
-        Student student5 = createStudent("Edward Davis", "ME001");
-
-        // Business Administration students
-        Student student6 = createStudent("Fiona Garcia", "BA001");
-        Student student7 = createStudent("George Martinez", "BA002");
-
-        // Computer Science students
-        Student student8 = createStudent("Helen Lee", "CS003");
-
-        List<Student> students = studentRepository.saveAll(
-                List.of(student1, student2, student3, student4, student5, student6, student7, student8)
-        );
-
-        log.info("Created {} students", students.size());
-    }
-
-    /**
-     * Student 엔티티 객체를 생성한다.
-     *
-     * @param name          학생 이름
-     * @param studentNumber 학번
-     * @return 생성된 Student 엔티티
-     */
-    private Student createStudent(String name, String studentNumber) {
-        return Student.builder()
-                .name(name)
-                .studentNumber(studentNumber)
-                .build();
-    }
+    //1:1 지연로딩
+    @OneToOne(fetch = FetchType.LAZY)
+    //@JoinColumn은 FK(외래키)에 해당하는 어노테이션
+    //student.java의 name = "student_id"를 참조한다
+    //Entity 상에서는 Student_detail이 owner다.
+    @JoinColumn(name = "student_id", unique = true)
+    private Student student;
 }

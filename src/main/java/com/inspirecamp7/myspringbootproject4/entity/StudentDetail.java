@@ -21,13 +21,13 @@ public class StudentDetail {
     @Column(name = "student_detail_id")
     private Long id;
     
-    @Column(nullable = false, unique = true)
+    @Column
     private String address;
     
     @Column(nullable = false, unique = true)
     private String phoneNumber;
-    
-    @Column
+
+    @Column(unique = true)
     private String email;
     
     @Column
@@ -37,6 +37,7 @@ public class StudentDetail {
     @OneToOne(fetch = FetchType.LAZY)
     //@JoinColumn은 FK(외래키)에 해당하는 어노테이션
     //student.java의 name = "student_id"를 참조한다
+    //Entity 상에서는 Student_detail이 owner다.
     @JoinColumn(name = "student_id", unique = true)
     private Student student;
 }
