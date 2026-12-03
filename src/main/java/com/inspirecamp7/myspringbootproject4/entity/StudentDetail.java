@@ -21,10 +21,10 @@ public class StudentDetail {
     @Column(name = "student_detail_id")
     private Long id;
     
-    @Column(nullable = false)
+    @Column(nullable = false, unique = true)
     private String address;
     
-    @Column(nullable = false)
+    @Column(nullable = false, unique = true)
     private String phoneNumber;
     
     @Column
@@ -36,6 +36,7 @@ public class StudentDetail {
     //1:1 지연로딩
     @OneToOne(fetch = FetchType.LAZY)
     //@JoinColumn은 FK(외래키)에 해당하는 어노테이션
+    //student.java의 name = "student_id"를 참조한다
     @JoinColumn(name = "student_id", unique = true)
     private Student student;
 }
