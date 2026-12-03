@@ -3,8 +3,6 @@ package com.inspirecamp7.myspringbootproject4.controller;
 import com.inspirecamp7.myspringbootproject4.entity.UserEntity;
 import com.inspirecamp7.myspringbootproject4.exception.BusinessException;
 import com.inspirecamp7.myspringbootproject4.repository.UserRepository;
-import jdk.javadoc.doclet.Reporter;
-import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -58,6 +56,11 @@ public class UserRestController {
         //             .orElseThrow() -> new BusinessException("User Not Found, HttpStatus.NOT_FOUND);
     }
 
+    private static UserEntity getOrElseThrow(Optional<UserEntity> optionalUser) {
+        return optionalUser.orElseThrow(
+                () -> new BusinessException("User Not Found", HttpStatus.NOT_FOUND));
+    }
+
     @GetMapping("/{email}/") // @GetMapping("/{email}") 이거는 모호함 발생 따라서 "/{email}/" 또는 "/email/{email}"로 구분해줘야한다.
     public UserEntity getUserByEmail(@PathVariable String email){
         return userRepository.findByEmail(email)
@@ -66,8 +69,7 @@ public class UserRestController {
 
     @PatchMapping("/{email}/")
     public UserEntity updateUser(@PathVariable String email, @RequestBody UserEntity userDetail){
-        UserEntity userByEmail = userRepository.findByEmail(email)
-                .orElseThrow(() -> new BusinessException("User Not Found", HttpStatus.NOT_FOUND));
+        UserEntity userByEmail = getOrElseThrow(userRepository.findByEmail(email));
         //setter method 호출
         userByEmail.setName(userDetail.getName());
         return userRepository.save(userByEmail);
@@ -75,8 +77,7 @@ public class UserRestController {
 
     @DeleteMapping("/{id}")
     public ResponseEntity<?> deleteUser(@PathVariable Long id) {
-        UserEntity user = userRepository.findById(id)
-                .orElseThrow(() -> new BusinessException("User Not Found", HttpStatus.NOT_FOUND));
+        UserEntity user = getOrElseThrow(userRepository.findById(id));
         userRepository.delete(user);
         //userRepository.deleteById(id);로 해도 된다.
 

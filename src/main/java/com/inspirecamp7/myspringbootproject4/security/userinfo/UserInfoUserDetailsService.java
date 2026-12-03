@@ -36,4 +36,5 @@ public class UserInfoUserDetailsService implements UserDetailsService {
         UserInfo savedUserInfo = userInfoRepository.save(userInfo);
         return savedUserInfo.getEmail() + " user added!!";
     }
+
 }
