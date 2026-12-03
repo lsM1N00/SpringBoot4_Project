@@ -9,6 +9,8 @@ import java.util.Collection;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import static java.util.stream.Collectors.toList;
+
 public class UserInfoUserDetails implements UserDetails {
 
     private String email;
@@ -21,11 +23,14 @@ public class UserInfoUserDetails implements UserDetails {
         this.email=userInfo.getEmail();
         this.password=userInfo.getPassword();
         //roles : ROLE_ADMIN,ROLE_USER
+        //1단계: Stream<string> 이 생서됨
         this.authorities= Arrays.stream(userInfo.getRoles().split(","))
+                //2단계: Stream<string> => Stream<SimpleGrantedAuthority>로 변환
                 .map(roleName -> new SimpleGrantedAuthority(roleName))
                 //.map(SimpleGrantedAuthority::new)
-                //Stream<SimpleGrantedAuthority> => List<SimpleGrantedAuthority>
-                .collect(Collectors.toList());
+                //3단계; Stream<SimpleGrantedAuthority> => List<SimpleGrantedAuthority> 반환
+                //.collect(Collectors.toList());
+                .collect(toList());
     }
 
     /*
