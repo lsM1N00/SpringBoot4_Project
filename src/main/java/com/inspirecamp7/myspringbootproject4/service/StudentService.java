@@ -115,7 +115,7 @@ public class StudentService {
                     request.getStudentNumber());
         }
 
-        // Update student basic info
+        // Update student basic info (이름과 학번)
         student.setName(request.getName());
         student.setStudentNumber(request.getStudentNumber());
 
@@ -250,10 +250,11 @@ public class StudentService {
 
     private boolean isEmailChangingAndExists(StudentDetail currentDetail,
                                              StudentDTO.StudentDetailDTO newDetail) {
+        //상세정보가 아직 없는 경우 currentDetail 은 null 이다
         String currentEmail = currentDetail == null ? null : currentDetail.getEmail();
         return newDetail.getEmail() != null &&
                 !newDetail.getEmail().isEmpty() &&
-                (currentEmail == null || !currentDetail.equals(newDetail.getEmail())) &&
+                (currentEmail == null || !currentEmail.equals(newDetail.getEmail())) &&
                 studentDetailRepository.existsByEmail(newDetail.getEmail());
     }
 
@@ -261,7 +262,7 @@ public class StudentService {
                                                    StudentDTO.StudentDetailDTO newDetail) {
         String currentPhoneNumber = currentDetail == null ? null : currentDetail.getPhoneNumber();
         return (currentPhoneNumber == null ||
-                !currentDetail.getPhoneNumber().equals(newDetail.getPhoneNumber())) &&
+                !currentPhoneNumber.equals(newDetail.getPhoneNumber())) &&
                 studentDetailRepository.existsByPhoneNumber(newDetail.getPhoneNumber());
 
 //        return (currentDetail.getPhoneNumber() == null ||
