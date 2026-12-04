@@ -55,7 +55,7 @@ public class StudentService {
 
     @Transactional
     public StudentDTO.Response createStudent(StudentDTO.Request request) {
-        // Validate student number is not already in use(학번 중복 체크)
+        // Validate studentEntity number is not already in use(학번 중복 체크)
         if (studentRepository.existsByStudentNumber(request.getStudentNumber())) {
             throw new BusinessException(ErrorCode.STUDENT_NUMBER_DUPLICATE,
                     request.getStudentNumber());
@@ -73,8 +73,8 @@ public class StudentService {
                     request.getDetailRequest().getPhoneNumber());
         }
 
-        // Create student 엔티티 생성
-        Student student = Student.builder()
+        // Create studentEntity 엔티티 생성
+        Student studentEntity = Student.builder()
                 .name(request.getName())  //이름
                 .studentNumber(request.getStudentNumber())  //학번
                 .build();
@@ -87,14 +87,14 @@ public class StudentService {
                     .email(request.getDetailRequest().getEmail()) //이메일
                     .dateOfBirth(request.getDetailRequest().getDateOfBirth()) //생년월일
                     //생성하는 StudentDetail과 연관된 Student 엔티티 객체를 저장
-                    .student(student)
+                    .student(studentEntity)
                     .build();
             //양방향 연관관계이므로 Student와 연관된 StduentDetail 엔티티 객체를 저장
-            student.setStudentDetail(studentDetail);
+            studentEntity.setStudentDetail(studentDetail);
         }
 
         // Student와 StudentDetail의 라이프사이클이 동일하므로 Student만 저장합
-        Student savedStudent = studentRepository.save(student);
+        Student savedStudent = studentRepository.save(studentEntity);
         // Student를 StudentDTO.Response 로 변환
         return StudentDTO.Response.fromEntity(savedStudent);
     }
