@@ -2,6 +2,7 @@ package com.inspirecamp7.myspringbootproject4.controller.dto;
 
 import com.inspirecamp7.myspringbootproject4.entity.Student;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.Size;
@@ -36,7 +37,6 @@ public class StudentDTO {
     @AllArgsConstructor
     @Builder
     public static class StudentDetailDTO {
-        @NotBlank(message = "Address is required")
         @Size(max = 200, message = "Address cannot exceed 200 characters")
         private String address;
 
@@ -44,6 +44,7 @@ public class StudentDTO {
         @Size(max = 20, message = "Phone number cannot exceed 20 characters")
         private String phoneNumber;
 
+        @Email
         @Size(max = 100, message = "Email cannot exceed 100 characters")
         private String email;
 

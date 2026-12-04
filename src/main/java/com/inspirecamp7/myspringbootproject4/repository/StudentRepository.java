@@ -16,7 +16,7 @@ public interface StudentRepository extends JpaRepository<Student, Long> {
     Optional<Student> findByStudentNumber(@Param("studentNumber") String studentNumber);
     //Optional<Student> findByStudentNumber(String studentNumber);
 
-    //LEFT JOIN FETCH : 상세정보가 없는 학생도 조회되어야 하므로 외부 조인을 사용한다
+    //LEFT JOIN FETCH : 상세정보가 없는 학생도 조회되어야 하므로 외부 조인을 사용한다(실제 생성되는 쿼리에는 Fetch가 안붙는다)
     @Query("SELECT s FROM Student s LEFT JOIN FETCH s.studentDetail WHERE s.id = :id")
     Optional<Student> findByIdWithStudentDetail(@Param("id") Long id);
 

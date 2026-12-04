@@ -13,6 +13,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 @Service
@@ -29,9 +30,8 @@ public class StudentService {
 //                .map(studentEntity -> StudentDTO.Response.fromEntity(studentEntity) )
 //                //.map(StudentDTO.Response::fromEntity)
 //                .toList();
-        //.collect(Collectors.toList());
 
-        //findAll() 대신 Fetch Join 을 사용하여 N+1 문제를 해결한다
+//        findAll() 대신 Fetch Join 을 사용하여 N+1 문제를 해결한다
         return studentRepository.findAllWithStudentDetail()
                 .stream()
                 .map(StudentDTO.Response::fromEntity)
