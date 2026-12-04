@@ -55,7 +55,7 @@ public class StudentService {
 
     @Transactional
     public StudentDTO.Response createStudent(StudentDTO.Request request) {
-        // Validate student number is not already in use
+        // Validate student number is not already in use(학번 중복 체크)
         if (studentRepository.existsByStudentNumber(request.getStudentNumber())) {
             throw new BusinessException(ErrorCode.STUDENT_NUMBER_DUPLICATE,
                     request.getStudentNumber());
@@ -232,6 +232,11 @@ public class StudentService {
     // Helper methods to improve readability and reduce duplication
 
     private boolean hasEmailAndExists(StudentDTO.StudentDetailDTO detailRequest) {
+        /*
+                이메일 주소가 Null인 경우에는 DB 중복 체크하지 않음
+                이메일 주소 값이 있는 경우에만 DB 붕복 체크를 한다.
+                이메일은 Null은 허용하지만 값이 있는 경우에는 중복되지 않아야 한다.
+         */
         return detailRequest != null &&
                 detailRequest.getEmail() != null &&
                 !detailRequest.getEmail().isEmpty() &&
@@ -239,7 +244,7 @@ public class StudentService {
     }
 
     private boolean hasDetailAndPhoneNumberExists(StudentDTO.StudentDetailDTO detailRequest) {
-        return detailRequest != null &&
+        return detailRequest != null && detailRequest.getPhoneNumber() != null &&
                 studentDetailRepository.existsByPhoneNumber(detailRequest.getPhoneNumber());
     }
 

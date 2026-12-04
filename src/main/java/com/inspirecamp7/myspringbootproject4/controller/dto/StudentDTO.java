@@ -20,6 +20,7 @@ public class StudentDTO {
     @AllArgsConstructor
     @Builder
     public static class Request {
+
         @NotBlank(message = "Student name is required")
         @Size(max = 30, message = "Student name cannot exceed 30 characters")
         private String name;
@@ -37,6 +38,7 @@ public class StudentDTO {
     @AllArgsConstructor
     @Builder
     public static class StudentDetailDTO {
+
         @Size(max = 200, message = "Address cannot exceed 200 characters")
         private String address;
 
