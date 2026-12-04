@@ -81,7 +81,7 @@ public class StudentService {
 
         // Create StudentDetail 엔티티 생성
         if (request.getDetailRequest() != null) {
-            StudentDetail studentDetail = StudentDetail.builder()
+            StudentDetail studentDetailEntity = StudentDetail.builder()
                     .address(request.getDetailRequest().getAddress()) //주소
                     .phoneNumber(request.getDetailRequest().getPhoneNumber()) //전화번호
                     .email(request.getDetailRequest().getEmail()) //이메일
@@ -90,10 +90,10 @@ public class StudentService {
                     .student(studentEntity)
                     .build();
             //양방향 연관관계이므로 Student와 연관된 StduentDetail 엔티티 객체를 저장
-            studentEntity.setStudentDetail(studentDetail);
+            studentEntity.setStudentDetail(studentDetailEntity);
         }
 
-        // Student와 StudentDetail의 라이프사이클이 동일하므로 Student만 저장합
+        // Student와 StudentDetail의 라이프사이클이 동일하므로 Student만 저장함 save()
         Student savedStudent = studentRepository.save(studentEntity);
         // Student를 StudentDTO.Response 로 변환
         return StudentDTO.Response.fromEntity(savedStudent);
@@ -250,17 +250,22 @@ public class StudentService {
 
     private boolean isEmailChangingAndExists(StudentDetail currentDetail,
                                              StudentDTO.StudentDetailDTO newDetail) {
+        String currentEmail = currentDetail == null ? null : currentDetail.getEmail();
         return newDetail.getEmail() != null &&
                 !newDetail.getEmail().isEmpty() &&
-                (currentDetail.getEmail() == null ||
-                        !currentDetail.getEmail().equals(newDetail.getEmail())) &&
+                (currentEmail == null || !currentDetail.equals(newDetail.getEmail())) &&
                 studentDetailRepository.existsByEmail(newDetail.getEmail());
     }
 
     private boolean isPhoneNumberChangingAndExists(StudentDetail currentDetail,
                                                    StudentDTO.StudentDetailDTO newDetail) {
-        return (currentDetail.getPhoneNumber() == null ||
+        String currentPhoneNumber = currentDetail == null ? null : currentDetail.getPhoneNumber();
+        return (currentPhoneNumber == null ||
                 !currentDetail.getPhoneNumber().equals(newDetail.getPhoneNumber())) &&
                 studentDetailRepository.existsByPhoneNumber(newDetail.getPhoneNumber());
+
+//        return (currentDetail.getPhoneNumber() == null ||
+//                !currentDetail.getPhoneNumber().equals(newDetail.getPhoneNumber())) &&
+//                studentDetailRepository.existsByPhoneNumber(newDetail.getPhoneNumber());
     }
 }
