@@ -25,5 +25,5 @@ public interface StudentRepository extends JpaRepository<Student, Long> {
     List<Student> findAllWithStudentDetail();
 
     boolean existsByStudentNumber(String studentNumber);
-    List<Student> findByName(String studentName);
+    //List<Student> findByName(String studentName);
 }

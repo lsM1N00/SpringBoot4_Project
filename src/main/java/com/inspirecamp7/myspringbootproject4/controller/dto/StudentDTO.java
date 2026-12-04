@@ -1,6 +1,7 @@
 package com.inspirecamp7.myspringbootproject4.controller.dto;
 
 import com.inspirecamp7.myspringbootproject4.entity.Student;
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.Size;
@@ -9,23 +10,47 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.time.LocalDate;
+
 public class StudentDTO {
     //요청(Request)데이터를 저장하는 Static Inner 클래스
     @Data
-    @NoArgsConstructor//필수
-    @AllArgsConstructor//필수
+    @NoArgsConstructor
+    @AllArgsConstructor
     @Builder
     public static class Request {
         @NotBlank(message = "Student name is required")
-        @Size(max = 100, message = "Student name cannot exceed 100 characters")
+        @Size(max = 30, message = "Student name cannot exceed 30 characters")
         private String name;
 
-        @NotBlank(message = "Student number is required") //@NotBlank는 공백을 제거하고 입략을 확인, @NotEmpty는 공백도 입력으로 본다.
+        @NotBlank(message = "Student number is required")
         @Size(max = 20, message = "Student number cannot exceed 20 characters")
         private String studentNumber;
-    }
 
-    //응답 데이터를 저장하는 Static Inner 클래스
+        @Valid
+        private StudentDetailDTO detailRequest;
+    }//StudentDTO.Request
+
+    @Data
+    @NoArgsConstructor
+    @AllArgsConstructor
+    @Builder
+    public static class StudentDetailDTO {
+        @NotBlank(message = "Address is required")
+        @Size(max = 200, message = "Address cannot exceed 200 characters")
+        private String address;
+
+        @NotBlank(message = "Phone number is required")
+        @Size(max = 20, message = "Phone number cannot exceed 20 characters")
+        private String phoneNumber;
+
+        @Size(max = 100, message = "Email cannot exceed 100 characters")
+        private String email;
+
+        private LocalDate dateOfBirth;
+    } //StudentDetailDTO
+
+    //응답(Response)데이터를 저장하는 Static Inner 클래스
     @Data
     @NoArgsConstructor
     @AllArgsConstructor
@@ -35,15 +60,12 @@ public class StudentDTO {
         private String name;
         private String studentNumber;
 
-
-        // 등록된 Entity => Response DTO 변환
         public static Response fromEntity(Student student) {
-            return Response.builder()//StudentDIO.ResponseBuilder가 생긴다. @Builder때문에
+            return Response.builder() //StudentDTO.ResponseBuilder
                     .id(student.getId())
                     .name(student.getName())
                     .studentNumber(student.getStudentNumber())
-                    .build();
+                    .build(); //StudentDTO.Response
         }
-    }//Response
-
+    }//StudentDTO.Response
 }
