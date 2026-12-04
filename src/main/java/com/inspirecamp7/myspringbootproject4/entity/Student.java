@@ -27,4 +27,9 @@ public class Student {
             mappedBy = "student", cascade = CascadeType.ALL)
     private StudentDetail studentDetail;
 
+    // N:1 Student와 Department 관계에서 N쪽에 해당하는 Student가 FK를 가진다. (Owner)
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "department_id")
+    private Department department;
+
 }

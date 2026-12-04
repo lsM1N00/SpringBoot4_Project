@@ -39,7 +39,6 @@ public class StudentDTO {
     @Builder
     public static class StudentDetailDTO {
 
-        @Size(max = 200, message = "Address cannot exceed 200 characters")
         private String address;
 
         @NotBlank(message = "Phone number is required")
