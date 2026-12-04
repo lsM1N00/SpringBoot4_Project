@@ -108,6 +108,7 @@ public class StudentService {
                     "Student", "id", id);
         }
         studentRepository.deleteById(id);
+        studentRepository.deleteById(id);
     }
 
 
